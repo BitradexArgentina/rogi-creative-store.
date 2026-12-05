@@ -573,12 +573,23 @@ header nav button.on .cti{background:rgba(255,255,255,.22)}
 .bn4pc .ic svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .bn4pc .it b{display:block;font-size:max(.98vw,13px);line-height:1.12;font-weight:700}
 .bn4pc .it small{display:block;font-size:max(.78vw,11px);color:#f0c9ea;line-height:1.2}
-.bn4pc .gf{flex:0 0 auto;height:86%;aspect-ratio:1;filter:drop-shadow(0 0 1vw rgba(255,80,190,.55))}
-.bn4pc .gf svg{width:100%;height:100%;display:block}
 }
 @media(min-width:900px) and (max-width:1199px){.bn4pc .t span{display:none}.bn4pc .t b{font-size:max(1.6vw,17px)}.bn4pc .it{gap:.5vw;padding-left:.6vw}.bn4pc .it small{display:none}.bn4pc .ic{width:max(2.8vw,32px);height:max(2.8vw,32px)}.bn4pc .it b{font-size:max(.95vw,11px)}}
 
-@media(min-width:900px){.bn4i{background:radial-gradient(ellipse 40% 140% at 0% 50%,rgba(255,60,180,.38),transparent 70%),radial-gradient(ellipse 30% 140% at 100% 50%,rgba(150,70,255,.4),transparent 70%),linear-gradient(90deg,#2a0a3f,#1a0a2c 50%,#2a0a3f)}}
+
+@media(min-width:900px){
+.bn4i{background:linear-gradient(90deg,#220a36 0%,#170a27 50%,#220a36 100%);border-top:1px solid rgba(255,79,184,.35);border-bottom:1px solid rgba(255,79,184,.35);box-shadow:inset 0 0 6vw rgba(255,79,184,.07)}
+.bn4pc{padding:0 3vw;gap:1.6vw}
+.bn4pc .t b{text-shadow:none;letter-spacing:.2px}
+.bn4pc .t b::after{content:'';display:block;width:3.2vw;height:3px;border-radius:3px;margin-top:.45vw;background:linear-gradient(90deg,#ff4fb8,#a78bfa)}
+.bn4pc .t span{margin-top:.5vw}
+.bn4pc .it{border-left:1px solid rgba(255,255,255,.14);padding-left:1.4vw;justify-content:flex-start}
+.bn4pc .ic{border-width:1.5px;border-radius:50%;box-shadow:0 0 .7vw rgba(255,79,184,.35);background:rgba(255,79,184,.08)}
+.bn4pc .cta{flex:0 0 auto;font:inherit;font-weight:700;font-size:max(1vw,13px);color:#fff;border:0;cursor:pointer;padding:.8vw 1.7vw;border-radius:999px;background:linear-gradient(135deg,#ff4fb8,#a855f7);box-shadow:0 .4vw 1.2vw rgba(255,79,184,.35);transition:transform .15s,box-shadow .15s}
+.bn4pc .cta:hover{transform:translateY(-2px);box-shadow:0 .6vw 1.6vw rgba(255,79,184,.5)}
+.bn4pc .cta span{margin-left:.3vw}
+}
+@media(min-width:900px) and (max-width:1199px){.bn4pc .cta{padding:.6vw 1.1vw;font-size:12px}.bn4pc .t b::after{display:none}}
 .o2{padding:10px 12px!important;margin:8px 0!important}.o2 .bar{align-items:baseline;gap:8px}.o2n{font-size:16px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}.o2t{color:var(--pk);font-size:16px;white-space:nowrap}
 .o2m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;opacity:.92;margin:4px 0}.o2m .ost{margin:0}.o2w{color:#fbbf24}.o2a{font-size:13px;line-height:1.35;margin:4px 0}
 .o2i{list-style:none;margin:6px 0;padding:6px 10px;background:rgba(0,0,0,.22);border-radius:10px;font-size:14px;line-height:1.4}.o2i li{padding:2px 0}.o2i em{opacity:.75;font-style:normal}
@@ -1428,12 +1439,12 @@ function carDone(){saveSettings();closeOv();if(typeof prodTab==='function'&&$('#
 /* franja de PC del cartel «Comprá a tu manera» (solo se muestra en pantallas anchas) */
 (function(){function mk(){const i=document.querySelector('.bn4i');if(!i||i.querySelector('.bn4pc'))return;const S=(d)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const it=(ic,a,b)=>`<div class="it"><div class="ic">${S(ic)}</div><div><b>${a}</b>${b?`<small>${b}</small>`:''}</div></div>`;
-i.insertAdjacentHTML('beforeend',`<div class="bn4pc" aria-hidden="true"><div class="t"><b>Comprá a tu manera ✨</b><span>Productos personalizados para hacer especial cada ocasión.</span></div>`+
+i.insertAdjacentHTML('beforeend',`<div class="bn4pc"><div class="t"><b>Comprá a tu manera ✨</b><span>Productos personalizados para hacer especial cada ocasión.</span></div>`+
 it('<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.5-1.8-.3-.9.2-1.7 1.2-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>','Diseño<br>a tu medida','')+
 it('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M6 15h4"/>','Mercado Pago','o transferencia')+
 it('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/>','Envíos a todo<br>el país','Rápidos y con<br>seguimiento')+
 it('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>','Comprá<br>con confianza','Atención<br>personalizada')+
-`<div class="gf"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ccf"/><stop offset="1" stop-color="#c026d3"/></linearGradient><linearGradient id="gb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><path d="M22 54h76v52a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="url(#gb2)"/><rect x="16" y="40" width="88" height="18" rx="5" fill="url(#gb1)"/><rect x="53" y="40" width="14" height="72" fill="#ffe3f6" opacity=".92"/><path d="M60 40C44 14 18 20 28 36c6 8 24 4 32 4zM60 40c16-26 42-20 32-4-6 8-24 4-32 4z" fill="none" stroke="#ffe3f6" stroke-width="7" stroke-linejoin="round"/><circle cx="60" cy="40" r="6" fill="#ffe3f6"/><path d="M108 18l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5zM12 74l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#ffd1f0"/></svg></div></div>`)}
+`<button type="button" class="cta" onclick="menuGo('cat')">Ver catálogo <span>→</span></button></div>`)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mk);else mk()})();
 
 /* ===== Envío: tarifa base + costo por kilómetro (se suma a "por zona" y "por distancia") ===== */
