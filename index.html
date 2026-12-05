@@ -554,6 +554,11 @@ header nav button.on .cti{background:rgba(255,255,255,.22)}
 .pcn{font-size:12.5px;line-height:1.18;min-height:2.36em}.pci{padding:5px 10px 8px}.pcr+.pcb{margin-top:5px}.pcb{padding:5px 10px;font-size:12.5px}.pcb svg{width:17px;height:17px}.pcp b{font-size:19px;line-height:1.05}
 .pcr{margin-bottom:6px}.pcr+.pcb{margin-top:auto}
 .kmp{display:grid;gap:6px;margin:6px 0 10px}.kmr{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff}.kmr b{color:var(--pk2)}
+
+/* rendimiento: etiquetas sin animación continua de fondo (repintaba 70+ elementos por cuadro); solo las primeras tarjetas se mueven */
+.tag,.tag:not(.d),.tag.d{animation:none}
+.pgrid>.card:nth-child(-n+6) .tag:not(.d),.grid>.card:nth-child(-n+6) .tag:not(.d){animation:wig 4.5s infinite}
+.pgrid>.card:nth-child(-n+6) .tag.d,.grid>.card:nth-child(-n+6) .tag.d{animation:beat 2s infinite}
 .o2{padding:10px 12px!important;margin:8px 0!important}.o2 .bar{align-items:baseline;gap:8px}.o2n{font-size:16px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}.o2t{color:var(--pk);font-size:16px;white-space:nowrap}
 .o2m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;opacity:.92;margin:4px 0}.o2m .ost{margin:0}.o2w{color:#fbbf24}.o2a{font-size:13px;line-height:1.35;margin:4px 0}
 .o2i{list-style:none;margin:6px 0;padding:6px 10px;background:rgba(0,0,0,.22);border-radius:10px;font-size:14px;line-height:1.4}.o2i li{padding:2px 0}.o2i em{opacity:.75;font-style:normal}
@@ -1381,17 +1386,17 @@ function carInit(){const v=document.querySelector('.czv');if(!v){_cz=null;return
 let setW=0;const build=()=>{t.innerHTML=base;const one=t.scrollWidth;let copies=Math.max(3,Math.ceil((v.clientWidth*2)/Math.max(one,1))+1);t.innerHTML=base.repeat(copies);setW=t.scrollWidth/copies;v.scrollLeft=setW};
 build();const S={v,t,setW:()=>setW,pos:v.scrollLeft,down:false,hover:false,last:performance.now(),user:0,mouse:null,moved:0};_cz=S;
 const hold=()=>{S.user=performance.now()};
-v.addEventListener('pointerdown',e=>{S.down=true;hold();if(e.pointerType==='mouse'){S.mouse={x:e.clientX,s:v.scrollLeft};S.moved=0}});
-const up=()=>{S.down=false;S.mouse=null;hold()};
+v.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.czi')){S.down=true;hold()}if(e.pointerType==='mouse'){S.mouse={x:e.clientX,s:v.scrollLeft};S.moved=0}});
+const up=()=>{if(!S.down&&!S.mouse)return;S.down=false;S.mouse=null;hold()};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 v.addEventListener('pointermove',e=>{if(S.mouse){const d=e.clientX-S.mouse.x;if(Math.abs(d)>4)S.moved=1;v.scrollLeft=S.mouse.s-d;S.pos=v.scrollLeft}});
 v.addEventListener('click',e=>{if(S.moved){e.stopPropagation();e.preventDefault();S.moved=0}},true);
-v.addEventListener('mouseenter',()=>{S.hover=true});v.addEventListener('mouseleave',()=>{S.hover=false;hold()});
-v.addEventListener('touchstart',()=>{S.down=true;hold()},{passive:true});v.addEventListener('touchend',()=>{S.down=false;hold()},{passive:true});
+v.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('.czi'))S.hover=true});v.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const to=e.relatedTarget;if(!to||!to.closest||!to.closest('.czi')){S.hover=false;hold()}});v.addEventListener('mouseleave',()=>{if(S.hover){S.hover=false;hold()}});
+v.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.czi')){S.down=true;hold()}},{passive:true});const tend=()=>{if(S.down){S.down=false;hold()}};v.addEventListener('touchend',tend,{passive:true});v.addEventListener('touchcancel',tend,{passive:true});
 v.addEventListener('wheel',hold,{passive:true});
 v.addEventListener('scroll',()=>{const w=setW;if(!w)return;if(v.scrollLeft>=2*w)v.scrollLeft-=w;else if(v.scrollLeft<w*0.2)v.scrollLeft+=w;if(Math.abs(v.scrollLeft-S.pos)>2){hold();S.pos=v.scrollLeft}},{passive:true});
-addEventListener('resize',()=>{if(_cz===S&&document.body.contains(v))build()});
-if(!window._czLoop){window._czLoop=1;const loop=now=>{const S=_cz;if(S&&document.body.contains(S.v)){const dt=Math.min(64,now-S.last)/1000;S.last=now;const idle=now-S.user>900;if(!S.down&&!S.hover&&idle&&!document.hidden&&!document.getElementById('ov').children.length){const sp=innerWidth>=900?55:42;S.pos+=sp*dt;let w=S.setW();if(S.pos>=2*w)S.pos-=w;S.v.scrollLeft=S.pos}else S.pos=S.v.scrollLeft}else if(S)S.last=now;requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+addEventListener('resize',()=>{if(_cz===S&&document.body.contains(v))build()});S.vis=true;if('IntersectionObserver' in window){new IntersectionObserver(en=>{const on=en[en.length-1].isIntersecting;if(on&&!S.vis){S.pos=v.scrollLeft;S.last=performance.now()}S.vis=on},{rootMargin:'60px'}).observe(v)}
+if(!window._czLoop){window._czLoop=1;const loop=now=>{const S=_cz;if(S&&document.body.contains(S.v)){if(!S.vis){S.last=now;requestAnimationFrame(loop);return}const dt=Math.min(64,now-S.last)/1000;S.last=now;const idle=now-S.user>900;if(!S.down&&!S.hover&&idle&&!document.hidden&&!document.getElementById('ov').children.length){const sp=innerWidth>=900?55:42;S.pos+=sp*dt;let w=S.setW();if(S.pos>=2*w)S.pos-=w;S.v.scrollLeft=S.pos}else S.pos=S.v.scrollLeft}else if(S)S.last=now;requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
 /* admin: elegir productos del carrusel */
 function carAdmBtn(){const n=carList().length,man=Array.isArray(db.biz.car);return `<div class="czb"><div><b>${I('tag',20)} Carrusel de ofertas y novedades</b><span class="lbl">${man?n+' de '+CZMAX+' productos elegidos':'Automático (ofertas y cartel). Elegí hasta '+CZMAX+' productos.'}</span></div><button class="pnew" onclick="carAdm()">${I('plus',18)}<span>Elegir productos</span></button></div>`}
 function carAdm(){if(!Array.isArray(db.biz.car))db.biz.car=carList().map(p=>p.id);const c=db.biz.car,pr=db.products.filter(p=>p.on!==false);
