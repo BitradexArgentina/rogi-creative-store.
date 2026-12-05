@@ -692,6 +692,8 @@ body.nobn .bn4{display:none!important}
 .mdx .ms{margin:14px 0 2px}
 .sh.l.mdx a.mi,.sh.l.mdx a.mi:visited,body.adm .sh.l.mdx a.mi{color:#fff}
 @media(max-height:860px){.lgr{width:104px;height:104px}.lgt{margin:12px 0 6px}.lgb{margin-bottom:8px}.lgh2{font-size:21px;margin:2px 0}.lgs{margin-bottom:12px;font-size:14px}.lgf,.lgbtn{height:50px}.lgfm{gap:10px}.lgls{margin:14px 0 4px;gap:9px}.lgl{font-size:15px}.lgc{padding-top:18px}.lgc .mtf{padding-top:12px;margin-top:10px}.mtl{width:min(150px,50%)}.mtd{margin-top:6px}.mtw{margin-top:8px;padding:7px 18px;font-size:15px}.mdx .mi{padding:8px 4px}.mdx .mh2{margin-bottom:10px}.insp{margin-top:14px}.mdx .mtf{margin-top:12px;padding-top:12px}}
+.pgr{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 6px}.pgr small{opacity:.8}.pgr>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.pgr button{min-width:38px;height:38px;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-weight:700;cursor:pointer}.pgr button.on{background:linear-gradient(135deg,#ff4fb8,#7c3aed);border-color:transparent}.pgr button:disabled{opacity:.35;cursor:default}
+.o3hd summary{cursor:pointer;font-weight:700;list-style:none}.o3hd summary::-webkit-details-marker{display:none}.o3hd summary::after{content:'▾';float:right;opacity:.7;transition:transform .2s}.o3hd[open] summary::after{transform:rotate(180deg)}.o3b.g{background:rgba(255,255,255,.18)}
 /* ===== pantalla de bienvenida (splash) ===== */
 #spl{position:fixed;inset:0;z-index:9999;background:#0b0414;overflow:hidden;display:flex;align-items:center;justify-content:center;contain:strict;transition:opacity .7s ease,transform .7s ease;font-family:Poppins,Fredoka,system-ui,sans-serif}
 #spl.out{opacity:0;transform:scale(1.05);pointer-events:none}
@@ -727,7 +729,7 @@ body.nobn .bn4{display:none!important}
 @keyframes spFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 @keyframes spBar{0%{transform:scaleX(0)}100%{transform:scaleX(.9)}}
 @media(prefers-reduced-motion:reduce){#spl .sp-beams,#spl .sp-wv svg,#spl .sp-ring,#spl .sp-pt,#spl .sp-halo{animation:none!important;opacity:0}#spl .sp-bags svg{animation:none}}
-</style></head><body><div id="spl" aria-hidden="true"><div class="sp-bg"></div><div class="sp-beams"></div>
+</style></head><body><template id="spt"><div id="spl" aria-hidden="true"><div class="sp-bg"></div><div class="sp-beams"></div>
 <div class="sp-wv"><svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fb8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><g stroke="url(#spg)" stroke-width="1.1"><ellipse cx="200" cy="200" rx="190" ry="118" transform="rotate(-24 200 200)" opacity=".75"/><ellipse cx="200" cy="200" rx="176" ry="96" transform="rotate(-24 200 200)" opacity=".4"/><ellipse cx="200" cy="200" rx="150" ry="150" opacity=".25"/></g></svg><svg viewBox="0 0 400 400" fill="none"><g stroke="url(#spg)" stroke-width="1"><ellipse cx="200" cy="200" rx="188" ry="108" transform="rotate(34 200 200)" opacity=".6"/><ellipse cx="200" cy="200" rx="170" ry="84" transform="rotate(34 200 200)" opacity=".35"/></g></svg></div>
 <i class="sp-ring" style="animation-delay:.35s"></i><i class="sp-ring b" style="animation-delay:1.25s"></i><i class="sp-ring" style="animation-delay:2.15s"></i>
 <div class="sp-pt" id="sppt"></div>
@@ -736,8 +738,7 @@ body.nobn .bn4{display:none!important}
 <g><path d="M40 70c0-34 16-52 36-52s36 18 36 52" fill="none" stroke="#ff4fb8" stroke-width="7" stroke-linecap="round"/><path d="M34 68h84l8 104H28z" fill="url(#sb1)"/><path d="M76 138c-14-9-22-17-22-26 0-8 6-13 12-13 5 0 8 3 10 7 2-4 5-7 10-7 6 0 12 5 12 13 0 9-8 17-22 26z" fill="#fff" opacity=".92" transform="translate(0 -6) scale(.9) translate(8 12)"/></g>
 <g><path d="M104 62c0-38 18-58 40-58s40 20 40 58" fill="none" stroke="#ff4fb8" stroke-width="8" stroke-linecap="round"/><path d="M98 60h92l9 118H89z" fill="url(#sb2)"/><circle cx="125" cy="60" r="5" fill="#ff4fb8"/><circle cx="163" cy="60" r="5" fill="#ff4fb8"/><path d="M144 132c-12-8-19-14-19-22 0-6 5-11 10-11 4 0 7 2 9 6 2-4 5-6 9-6 5 0 10 5 10 11 0 8-7 14-19 22z" fill="#ff4fb8"/></g></svg></div></div>
 <div class="sp-fl"></div>
-<div class="sp-ld"><span>Cargando tu tienda…</span><div class="sp-bar"><i></i></div></div></div>
-<script>(function(){var s=document.getElementById('spl');if(!s)return;var t0=Date.now(),ready=false,gone=false,seen=0;try{seen=+localStorage.getItem('rogi_spl')||0}catch(e){}
+<div class="sp-ld"><span>Cargando tu tienda…</span><div class="sp-bar"><i></i></div></div></div></template><script>(function(){var T=document.getElementById('spt');if(location.hash!=='#admin'){window.splashReady=function(){};if(T)T.remove();return}document.body.insertBefore(T.content,T);T.remove();var s=document.getElementById('spl');if(!s)return;var t0=Date.now(),ready=false,gone=false,seen=0;try{seen=+localStorage.getItem('rogi_spl')||0}catch(e){}
 var min=(t0-seen<216e5)?1600:2800,P=document.getElementById('sppt'),h='';for(var i=0;i<22;i++){var l=(Math.random()*3).toFixed(2),d=(2.8+Math.random()*2.6).toFixed(2),z=(2+Math.random()*3).toFixed(1),x=((Math.random()-.5)*16).toFixed(1);h+='<i style="left:'+(6+Math.random()*88).toFixed(1)+'%;top:'+(52+Math.random()*44).toFixed(1)+'%;--s:'+z+'px;--d:'+d+'s;--l:'+l+'s;--x:'+x+'vw"></i>'}if(P)P.innerHTML=h;
 function out(){if(gone)return;gone=true;s.classList.add('done');setTimeout(function(){s.classList.add('out')},260);setTimeout(function(){try{s.remove()}catch(e){}},1200);try{localStorage.setItem('rogi_spl',String(Date.now()))}catch(e){}}
 window.splashReady=function(){ready=true;setTimeout(out,Math.max(0,min-(Date.now()-t0)))};setTimeout(out,9000)})()</script>
@@ -931,7 +932,7 @@ const a=$('#wal');a.href=wa(tx);a.style.display='block';toast('Tocá "Abrir What
 const SB_URL='https://liniryfelnuixwcuxtcz.supabase.co',SB_KEY='sb_publishable_aUIl7BYiKY6ro_sHbOSiWA_2PHxP10z';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 window._sess=null;window._rec=0;let amode='login';
-const fromRow=r=>({id:r.id,name:r.name,cat:r.cat,desc:r.descr||'',short:r.short||'',price:+r.price,old:+r.old_price||0,label:r.label||'',colors:r.colors||'',variants:r.variants||[],stock:r.stock,on:r.active,media:r.media||[],img:((r.media||[]).find(x=>x.t==='i')||{}).src||''});
+const fromRow=r=>({id:r.id,name:r.name,cat:r.cat,desc:r.descr||'',short:r.short||'',price:+r.price,old:+r.old_price||0,label:r.label||'',colors:r.colors||'',variants:r.variants||[],stock:r.stock,on:r.active,media:r.media||[],img:((r.media||[]).find(x=>x.t==='i')||{}).src||'',sort:r.sort});
 const toRow=(p,i)=>({name:p.name,cat:p.cat,descr:p.desc||'',short:p.short||'',price:p.price,old_price:p.old||0,label:p.label||'',colors:[...new Set((p.variants||[]).map(v=>v.c))].join(','),variants:p.variants||[],stock:p.stock,active:p.on,sort:i,media:(p.media||[]).map(({t,src})=>({t,src}))});
 async function loadAll(){const [a,b]=await Promise.all([sb.from('products').select('*').order('sort').order('created_at'),sb.from('settings').select('*').eq('id',1).maybeSingle()]);
 if(a.error)toast('No se pudieron cargar los productos.');db.products=(a.data||[]).map(fromRow);
@@ -963,11 +964,11 @@ async function saveP(id){const g=k=>$('#e_'+k).value,o={name:g('name').trim(),ca
 if(!o.name||o.price<=0)return toast('Poné nombre y precio.');if(o.variants.length)o.stock=o.variants.reduce((a,x)=>a+x.s,0);
 const bt=$('#sv');if(bt){bt.disabled=true;bt.textContent='Guardando…'}
 try{const md=[];for(const x of window._m){if(x.blob){const ext=x.t==='v'?(x.blob.type.includes('quicktime')?'mov':x.blob.type.includes('webm')?'webm':'mp4'):'jpg',path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;const u=await sb.storage.from('media').upload(path,x.blob,{contentType:x.blob.type,cacheControl:'31536000'});if(u.error)throw u.error;md.push({t:x.t,src:sb.storage.from('media').getPublicUrl(path).data.publicUrl})}else md.push({t:x.t,src:x.src})}
-let r;if(id){const cur=db.products.find(p=>p.id===id);r=await sb.from('products').update(toRow({...cur,...o,media:md},db.products.indexOf(cur))).eq('id',id)}else r=await sb.from('products').insert(toRow({...o,media:md,on:true},db.products.length));
+let r;if(id){const cur=db.products.find(p=>p.id===id);r=await sb.from('products').update((()=>{const q=toRow({...cur,...o,media:md},0);delete q.sort;return q})()).eq('id',id)}else r=await sb.from('products').insert(toRow({...o,media:md,on:true},topSort()));
 if(r.error)throw r.error;rmFiles(window._rm||[],id)}catch(e){if(bt){bt.disabled=false;bt.textContent='Guardar'}return toast(String(e.message||e).includes('LIMITE')?'Llegaste al límite de 20 productos.':'No se pudo guardar: '+(e.message||'error'))}
 await loadAll();ov('');admin()}
 async function act(id,a){const i=db.products.findIndex(p=>p.id===id),p=db.products[i];let r;
-if(a==='dup')r=await sb.from('products').insert(toRow({...p,name:p.name+' (copia)'},db.products.length));
+if(a==='dup')r=await sb.from('products').insert(toRow({...p,name:p.name+' (copia)'},topSort()));
 if(a==='vis')r=await sb.from('products').update({active:!p.on}).eq('id',id);
 if(a==='del'){if(window._d!==id){window._d=id;return toast('Tocá Eliminar otra vez para confirmar.')}window._d=null;r=await sb.from('products').delete().eq('id',id);if(!r.error)rmFiles(media(p).map(x=>x.src),id)}
 if((a==='up'&&i>0)||(a==='dn'&&i<db.products.length-1)){const j=a==='up'?i-1:i+1,arr=[...db.products];[arr[i],arr[j]]=[arr[j],arr[i]];r=await sb.from('products').upsert(arr.map((x,k)=>({id:x.id,...toRow(x,k)})))}
@@ -1242,7 +1243,7 @@ ${carAdmBtn()}<div class="pf"><label class="pfs">${I('search',20)}<input id="pq"
 function prodList(){const el=$('#pl');if(!el)return;const q0=norm(pq);let l=db.products.map((p,i)=>({p,i})).filter(({p})=>(pc==='Todas'||p.cat===pc)&&(!q0||norm(p.name+' '+p.cat).includes(q0)));
 if(ps2==='az')l.sort((a,b)=>a.p.name.localeCompare(b.p.name,'es'));if(ps2==='lo')l.sort((a,b)=>a.p.price-b.p.price);if(ps2==='hi')l.sort((a,b)=>b.p.price-a.p.price);if(ps2==='st')l.sort((a,b)=>stk(a.p)-stk(b.p));
 const man=ps2==='manual'&&!q0&&pc==='Todas',last=db.products.length-1;
-el.innerHTML=l.length?l.map(({p,i})=>`<div class="pr ${p.on?'':'off'}"><div class="pth">${ph(p)}</div><div class="ptt"><b>${esc(p.name)}</b></div><div class="ppx"><b>${$$(p.price)}</b><span class="${stk(p)<1?'z':''}">Stock: ${stk(p)}</span></div><div class="pac"><button onclick="editP('${p.id}')">${I('edit',16)}<span>Editar</span></button><button onclick="act('${p.id}','dup')">${I('copy',16)}<span>Duplicar</span></button><button onclick="act('${p.id}','vis')">${I(p.on?'eyeoff':'eye',16)}<span>${p.on?'Ocultar':'Publicar'}</span></button><button class="dng" onclick="act('${p.id}','del')">${I('trash',16)}<span>Eliminar</span></button></div><div class="pmv"><button aria-label="Subir" ${man&&i>0?'':'disabled'} onclick="act('${p.id}','up')">${I('up',20)}</button><button aria-label="Bajar" ${man&&i<last?'':'disabled'} onclick="act('${p.id}','dn')">${I('down',20)}</button></div></div>`).join(''):'<p class="lbl">No hay productos que coincidan.</p>'+(man?'':'')}
+const PG=20,np=Math.max(1,Math.ceil(l.length/PG)),pk=pq+'|'+pc+'|'+ps2;if(window._pk!==pk){window._pk=pk;window._pp=0}if(!(window._pp>=0))window._pp=0;if(window._pp>=np)window._pp=np-1;const tot=l.length;l=l.slice(window._pp*PG,window._pp*PG+PG);el.innerHTML=(l.length?l.map(({p,i})=>`<div class="pr ${p.on?'':'off'}"><div class="pth">${ph(p)}</div><div class="ptt"><b>${esc(p.name)}</b></div><div class="ppx"><b>${$$(p.price)}</b><span class="${stk(p)<1?'z':''}">Stock: ${stk(p)}</span></div><div class="pac"><button onclick="editP('${p.id}')">${I('edit',16)}<span>Editar</span></button><button onclick="act('${p.id}','dup')">${I('copy',16)}<span>Duplicar</span></button><button onclick="act('${p.id}','vis')">${I(p.on?'eyeoff':'eye',16)}<span>${p.on?'Ocultar':'Publicar'}</span></button><button class="dng" onclick="act('${p.id}','del')">${I('trash',16)}<span>Eliminar</span></button></div><div class="pmv"><button aria-label="Subir" ${man&&i>0?'':'disabled'} onclick="act('${p.id}','up')">${I('up',20)}</button><button aria-label="Bajar" ${man&&i<last?'':'disabled'} onclick="act('${p.id}','dn')">${I('down',20)}</button></div></div>`).join(''):'<p class="lbl">No hay productos que coincidan.</p>')+pgr(np,tot)}
 /* ===== ENVÍOS Y LOGÍSTICA ===== */
 const TZN='America/Argentina/Buenos_Aires',DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const schedDef=(a,b)=>{const o={};for(let i=0;i<7;i++)o[i]={on:i>0&&i<6,from:a,to:b};return o};
@@ -1689,8 +1690,9 @@ if(window._o3seen){const nw=un.filter(x=>!window._o3seen.has(x.id));if(nw.length
 async function o3Read(){await sb.rpc('ack_notices');window._nt=(window._nt||[]).map(x=>({...x,read_at:x.read_at||new Date().toISOString()}));window._o3seen=new Set();o3Refresh()}
 function o3Inner(){let h='';if(can('horario')){const st=storeState(),S=SH().store;
 h+=`<div class="o3st ${st.open?'on':'off'}"><div class="o3l"><span class="o3dot"></span><div><b>${st.open?'Tienda abierta':'Tienda cerrada'}</b><small>${st.manual?'Manual':'Según tu horario'}${!st.open&&st.next?' · abre '+fmtNext(st.next):''}</small></div></div><button class="o3tg" onclick="o3Ask('${st.open?'closed':'open'}')">${st.open?'🔒 Cerrar tienda':'🔓 Abrir tienda'}</button>${st.manual?`<button class="o3au" onclick="o3Ask('auto')">Volver al horario automático</button>`:''}</div>`}
-const L=window._nt||[];if(o3Dueno()&&L.length){const un=L.filter(x=>!x.read_at).length;
-h+=`<div class="o3nt"><div class="o3h"><b>🔔 Avisos del equipo${un?` <span class="o3b">${un} nuevo${un>1?'s':''}</span>`:''}</b>${un?'<button class="o3rd" onclick="o3Read()">Marcar como leídos</button>':''}</div>${L.slice(0,6).map(n=>`<div class="o3i ${n.read_at?'':'new'}"><span>${O3I[n.action]||'•'}</span><div><b>${esc(n.actor)}</b> <em>(${esc(n.actor_role)})</em> ${esc(O3A[n.action]||n.action)}<small>${fdt(n.at)}</small></div></div>`).join('')}</div>`}
+const L=window._nt||[];if(o3Dueno()&&L.length){const U=L.filter(x=>!x.read_at),R=L.filter(x=>x.read_at).slice(0,30),row=n=>`<div class="o3i ${n.read_at?'':'new'}"><span>${O3I[n.action]||'•'}</span><div><b>${esc(n.actor)}</b> <em>(${esc(n.actor_role)})</em> ${esc(O3A[n.action]||n.action)}<small>${fdt(n.at)}</small></div></div>`;
+if(U.length)h+=`<div class="o3nt"><div class="o3h"><b>🔔 Avisos del equipo <span class="o3b">${U.length} nuevo${U.length>1?'s':''}</span></b><button class="o3rd" onclick="o3Read()">Marcar como leídos</button></div>${U.slice(0,6).map(row).join('')}</div>`;
+if(R.length)h+=`<details class="o3nt o3hd" ${window._o3ho?'open':''} ontoggle="window._o3ho=this.open"><summary>🕘 Movimientos de la tienda <span class="o3b g">${R.length}</span></summary>${R.map(row).join('')}</details>`}
 return h}
 function o3Refresh(){const b=$('#o3box');if(b)b.innerHTML=o3Inner()}
 function o3Ask(act){if(o3Dueno())return o3Apply(act);const t=act==='closed'?['¿Cerrar la tienda?','Sí, cerrar tienda']:act==='open'?['¿Abrir la tienda?','Sí, abrir tienda']:['¿Volver al horario automático?','Sí, volver a automático'];
@@ -1872,6 +1874,12 @@ function permsApply(){try{document.body.classList.toggle('nobn',!can('banner'))}
 {const _sh=shop;shop=function(){permsApply();return _sh.apply(this,arguments)}}
 {const _ps=permSet;permSet=async function(){await _ps.apply(this,arguments);permsApply();try{if(window._creator&&location.hash==='#admin'&&!_ovOpen){const y=window.scrollY;admin();setTimeout(()=>window.scrollTo(0,y),40)}}catch(e){}}}
 {const _bt=bootApp;bootApp=async function(){try{return await _bt.apply(this,arguments)}finally{try{window.splashReady&&window.splashReady()}catch(e){}}}}
+
+/* ===== v63: nuevo producto primero + paginado del panel ===== */
+function topSort(){try{const a=db.products.map(x=>+x.sort).filter(n=>!isNaN(n));return a.length?Math.min(...a)-1:0}catch(e){return 0}}
+function pgr(np,tot){if(np<2)return'';const c=window._pp||0,b=[];for(let i=0;i<np;i++)b.push(`<button class="${i===c?'on':''}" ${i===c?'aria-current="page"':''} onclick="pgGo(${i})">${i+1}</button>`);
+return`<div class="pgr" role="navigation" aria-label="Páginas de productos"><small>Mostrando ${c*20+1}–${Math.min(tot,c*20+20)} de ${tot}</small><div><button class="nx" ${c?'':'disabled'} onclick="pgGo(${c-1})">‹ Anterior</button>${b.join('')}<button class="nx" ${c<np-1?'':'disabled'} onclick="pgGo(${c+1})">Siguiente ›</button></div></div>`}
+function pgGo(n){window._pp=n;prodList();const e=$('#pl');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})}
 
 /* ===== copias de seguridad y estado del sistema (solo Propietario) ===== */
 const bkEs=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
