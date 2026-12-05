@@ -7,8 +7,8 @@ self.addEventListener('push',e=>{
   e.waitUntil(self.registration.showNotification(d.title||'🔔 Nuevo pedido',{
     body:d.body||'Entró un pedido nuevo',
     icon:'icon.png',badge:'badge.png',
-    tag:'rogi-pedido',renotify:true,requireInteraction:true,silent:false,
-    vibrate:[300,120,300,120,300],
+    tag:d.tag||'rogi-pedido',renotify:true,requireInteraction:true,silent:false,
+    vibrate:d.vibrate||[300,120,300,120,300],
     data:{url:d.url||'/#admin'}
   }));
 });
