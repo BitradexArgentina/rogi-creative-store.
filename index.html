@@ -1881,6 +1881,80 @@ function pgr(np,tot){if(np<2)return'';const c=window._pp||0,b=[];for(let i=0;i<n
 return`<div class="pgr" role="navigation" aria-label="Páginas de productos"><small>Mostrando ${c*20+1}–${Math.min(tot,c*20+20)} de ${tot}</small><div><button class="nx" ${c?'':'disabled'} onclick="pgGo(${c-1})">‹ Anterior</button>${b.join('')}<button class="nx" ${c<np-1?'':'disabled'} onclick="pgGo(${c+1})">Siguiente ›</button></div></div>`}
 function pgGo(n){window._pp=n;prodList();const e=$('#pl');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})}
 
+/* ===== Persona a cargo del panel + buscador de pedidos ===== */
+(function(){const s=document.createElement('style');s.textContent=`
+#opbar{margin:8px 0 4px}.opchip{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--card);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.opchip b{color:var(--pk2)}.opchip.warn{border-color:#facc15;background:rgba(250,204,21,.14)}.opchip i{margin-left:auto;font-style:normal;opacity:.7}
+.opm{position:fixed;inset:0;z-index:9000;background:rgba(10,2,20,.78);display:flex;align-items:flex-end;justify-content:center}
+.opc{background:#1d0b30;color:#fff;border:1px solid var(--ln);border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.opm{align-items:center}.opc{border-radius:20px}}
+.opc h3{margin:0 0 6px;font-size:19px}.opl{display:grid;gap:8px;margin:12px 0}
+.opn{padding:14px;border-radius:14px;border:2px solid var(--ln);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
+.opn.on{border-color:#22c55e;background:rgba(34,197,94,.18)}.opn.on::after{content:' ✓ a cargo';font-weight:600;font-size:12.5px;color:#86efac}
+.opadd{display:flex;gap:8px;margin:6px 0 10px}.opadd input,.opr input,.ofr input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+.opd{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin:8px 0;background:rgba(255,255,255,.04)}.opd summary{cursor:pointer;font-weight:700}
+.opr{display:flex;gap:6px;margin:8px 0}.opr button{padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:#fff;font:inherit;cursor:pointer}.opr .dg{border-color:#ef4444;color:#fecaca}
+.opg{padding:8px 0;border-top:1px solid var(--ln);font-size:13.5px;line-height:1.35}.opg:first-child{border-top:0}.opg small{display:block;opacity:.65}
+.ofind{border:1px solid var(--ln);background:var(--card);border-radius:16px;padding:12px;margin:0 0 12px}.ofr{display:flex;gap:8px;margin-top:8px}
+.ofc{margin-top:12px;border-top:1px solid var(--ln);padding-top:10px}.ofc .ofh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:17px}
+.ofc .ofm{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ofc ul{margin:6px 0 6px 18px;padding:0}.ofc .ofs{font-size:13.5px;margin:4px 0;opacity:.95}
+.oft{margin-top:10px;border-left:3px solid var(--pk);padding-left:10px}.oft .ev{padding:7px 0;display:grid;gap:1px;font-size:13.5px}.oft .ev small{opacity:.65}.oft .ev span{opacity:.85}
+.ofx{padding:10px;border-radius:12px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);margin-top:10px}
+`;document.head.appendChild(s)})();
+
+const OPL={op_entra:'tomó el manejo del panel',op_sale:'dejó el panel',op_add:'agregó a la lista el nombre',op_rename:'cambió el nombre',op_del:'quitó de la lista a',prod_new:'creó el producto',prod_edit:'editó el producto',prod_del:'eliminó el producto',prod_stock:'cambió el stock de',ajustes:'cambió ajustes del negocio:',pedido_del:'eliminó el pedido',tienda_open:'abrió la tienda',tienda_closed:'cerró la tienda',tienda_auto:'dejó la tienda en horario automático',ped_estado:'cambió el pedido',ped_pago:'cambió el pago del pedido'};
+const opS={list:[],cur:null,ok:0,open:0,dn:null,d1:0,d2:0,log:null};
+const opIs=()=>!window._creator&&(window._role==='propietario'||window._role==='invitado');
+const opSes=()=>{try{return sessionStorage.getItem('rogi_op_ok')||''}catch(e){return''}};
+async function opLoad(){try{const r=await sb.rpc('operators_list');if(!r.error&&r.data){opS.list=r.data.list||[];opS.cur=r.data.current||null;opS.ok=1}}catch(e){}opChip()}
+function opChip(){const aw=document.querySelector('.am .aw');if(!aw||!opIs())return;let b=$('#opbar');if(!b){aw.insertAdjacentHTML('afterend','<div id="opbar"></div>');b=$('#opbar')}
+b.innerHTML=`<button class="opchip ${opS.cur?'':'warn'}" onclick="opOpen()">🧑‍💼 <span>${opS.cur?'A cargo del panel: <b>'+esc(opS.cur)+'</b>':'Elegí quién está a cargo del panel'}</span><i>▾</i></button>`}
+function opBody(force){const L=opS.list,cur=opS.cur;
+return`<div class="opc" role="dialog" aria-label="Persona a cargo del panel"><h3>🧑‍💼 ¿Quién está a cargo del panel?</h3>
+<p class="lbl">Todo lo que se haga queda registrado a nombre de la persona elegida. Cuando se retire, la siguiente persona elige su nombre.</p>
+<div class="opl">${L.length?L.map(o=>`<button class="opn ${o.name===cur?'on':''}" onclick="opPick('${o.id}')">${esc(o.name)}</button>`).join(''):'<p class="lbl">Todavía no hay nombres. Escribí el tuyo acá abajo.</p>'}</div>
+<div class="opadd"><input id="opnew" maxlength="40" placeholder="Mi nombre (agregar a la lista)" onkeydown="if(event.key==='Enter')opAdd()"><button class="btn s" onclick="opAdd()">Agregar y entrar</button></div>
+<details class="opd" ${opS.d1?'open':''} ontoggle="opS.d1=this.open"><summary>✏️ Nombres de quienes usan el panel (${L.length})</summary>${L.length?L.map(o=>`<div class="opr"><input id="opr_${o.id}" maxlength="40" value="${esc(o.name)}"><button onclick="opRen('${o.id}')">Guardar</button><button class="dg" onclick="opDel('${o.id}')">${opS.dn===o.id?'¿Seguro?':'🗑️'}</button></div>`).join(''):'<p class="lbl">No hay nombres cargados.</p>'}<p class="lbl">Podés agregar, cambiar o quitar nombres. Los movimientos anteriores conservan el nombre con el que se hicieron.</p></details>
+<details class="opd" ${opS.d2?'open':''} ontoggle="opS.d2=this.open;if(this.open)opLog()"><summary>🕘 Registro de movimientos</summary><div id="oplog">${opLogHtml()}</div></details>
+${cur?'<button class="btn o s" style="margin-top:6px" onclick="opLeave()">Me retiro (dejar sin nadie a cargo)</button> ':''}${(!force||cur)?'<button class="btn o s" style="margin-top:6px" onclick="opClose()">Cerrar</button>':''}</div>`}
+function opOpen(force){opS.open=1;opS.dn=null;let m=$('#opm');if(!m){m=document.createElement('div');m.id='opm';m.className='opm';document.body.appendChild(m)}
+m.dataset.f=force?'1':'';m.onclick=e=>{if(e.target===m&&(!m.dataset.f||opS.cur))opClose()};m.innerHTML=opBody(force);if(opS.d2)opLog()}
+function opRe(){const m=$('#opm');if(m)m.innerHTML=opBody(!!m.dataset.f)}
+function opClose(){const m=$('#opm');if(m)m.remove();opS.open=0}
+async function opPick(id){try{const r=await sb.rpc('operator_set',{p_id:id});if(r.error)throw r.error;opS.cur=r.data;try{sessionStorage.setItem('rogi_op_ok',r.data||'1')}catch(e){}opClose();opChip();toast('✅ '+r.data+' está a cargo del panel.')}catch(e){toast('No se pudo cambiar la persona a cargo.')}}
+async function opAdd(){const i=$('#opnew'),n=(i&&i.value||'').trim();if(!n)return toast('Escribí tu nombre.');try{const r=await sb.rpc('operator_add',{p_name:n});if(r.error)throw r.error;await opLoad();opPick(r.data)}catch(e){toast(String((e&&e.message)||'').includes('REPETIDO')?'Ese nombre ya está en la lista: elegilo arriba.':'No se pudo agregar el nombre.')}}
+async function opRen(id){const i=$('#opr_'+id),n=(i&&i.value||'').trim();if(!n)return toast('El nombre no puede quedar vacío.');try{const r=await sb.rpc('operator_rename',{p_id:id,p_name:n});if(r.error)throw r.error;await opLoad();opRe();toast('Nombre guardado ✓')}catch(e){toast(String((e&&e.message)||'').includes('REPETIDO')?'Ya existe ese nombre.':'No se pudo guardar.')}}
+async function opDel(id){if(opS.dn!==id){opS.dn=id;opRe();setTimeout(()=>{if(opS.dn===id){opS.dn=null;opRe()}},4000);return}opS.dn=null;try{const r=await sb.rpc('operator_delete',{p_id:id});if(r.error)throw r.error;await opLoad();opRe();toast('Nombre quitado de la lista.')}catch(e){toast('No se pudo quitar.')}}
+async function opLeave(){try{await sb.rpc('operator_set',{p_id:null});opS.cur=null;try{sessionStorage.removeItem('rogi_op_ok')}catch(e){}opChip();opRe();toast('Quedó sin nadie a cargo.')}catch(e){}}
+function opLogHtml(){const L=opS.log;if(!L)return'<p class="lbl">Cargando…</p>';if(!L.length)return'<p class="lbl">Todavía no hay movimientos.</p>';
+return L.map(e=>{const who=e.operator||String(e.actor||'').split(' · ')[0]||'Sistema',tx=OPL[e.action]||e.action;return`<div class="opg"><b>${esc(who)}</b> ${esc(tx)}${e.detail?' <b>'+esc(e.detail)+'</b>':''}<small>${fdt(e.at)}${e.operator&&e.email?' · '+esc(e.email):''}</small></div>`}).join('')}
+async function opLog(){try{const r=await sb.rpc('panel_log_list',{p_limit:150});opS.log=r.data||[]}catch(e){opS.log=[]}const x=$('#oplog');if(x)x.innerHTML=opLogHtml()}
+{const _a=adminShell;adminShell=function(){_a.apply(this,arguments);try{if(!opIs())return;opChip();if(!window._opAsked){window._opAsked=1;opLoad().then(()=>{if(!opS.cur||!opSes())opOpen(true)})}else if(!opS.ok)opLoad()}catch(e){console.error(e)}}}
+
+/* ---- buscador de pedidos ---- */
+const OFST={nuevo:'Recibido',preparacion:'Preparando',enviado:'Enviado',completado:'Completado'},OFDL={asignado:'Asignado a repartidor',en_camino:'En camino',entregado:'Entregado',no_encontrada:'No se encontró la dirección',no_atendieron:'No atendieron'};
+function ofDur(a,b){let m=Math.max(0,Math.round((new Date(b)-new Date(a))/6e4));if(m<60)return m+' min';const h=Math.floor(m/60);if(h<48)return h+' h '+(m%60)+' min';return Math.floor(h/24)+' días '+(h%24)+' h'}
+function ofCard(t){if(!t||!t.order)return`<div class="ofx">No existe ningún pedido con ese número. Revisá que esté bien escrito.</div>`;
+const o=t.order,c=o.customer||{},st=o.status||'nuevo',ps=o.pay_status||'pendiente',zc=st==='completado'?'g':ps==='pagado'?'y':'r',d=t.delivery,ship=c.entrega!=='retiro';
+const ev=[{at:o.created_at,t:'Pedido recibido en la tienda',w:'Cliente'}];if(o.wa_sent_at)ev.push({at:o.wa_sent_at,t:'Cliente envió el pedido por WhatsApp',w:'Cliente'});
+(t.events||[]).forEach(e=>ev.push({at:e.at,t:o2Lab(e),w:e.actor||'Admin'}));(t.dev||[]).forEach(e=>ev.push({at:e.at,t:(typeof evL==='function'?evL(e.action):e.action)+(e.note?' · '+e.note:''),w:e.courier_name||'Repartidor'}));
+ev.sort((a,b)=>new Date(a.at)-new Date(b.at));const last=ev[ev.length-1],fin=(t.events||[]).filter(e=>e.action==='status:completado').pop();
+let A=null;try{A=ship?addrOf(c):null}catch(e){}
+return`<div class="ofc"><div class="ofh"><b>#${esc(o.no)} · ${esc(((c.n||'')+' '+(c.a||'')).trim())}</b><b>${$$(o.total)}</b></div>
+<div class="ofm"><span class="ost ${zc}">Estado: ${esc(OFST[st]||st)}</span><span class="ost ${ps==='pagado'?'g':ps==='no_pago'?'r':'y'}">Pago: ${esc(O2P.find(x=>x[0]===ps)?O2P.find(x=>x[0]===ps)[1]:ps)} · ${o.pay==='mp'?'Mercado Pago':'Transferencia'}</span></div>
+<div class="ofs">📅 Entró: <b>${fdt(o.created_at)}</b>${st==='completado'&&fin?` · Completado: <b>${fdt(fin.at)}</b> (tardó ${ofDur(o.created_at,fin.at)})`:` · Última actividad: <b>${fdt(last.at)}</b>`}</div>
+${c.te?`<div class="ofs">📞 <a href="tel:${esc(c.te)}">${esc(c.te)}</a> · <a href="https://wa.me/${waPhone(c.te)}" target="_blank" rel="noopener">WhatsApp</a></div>`:''}
+<div class="ofs">${ship?`🛵 Envío a: ${A?esc(A.addr):''}${(c.ship||{}).cost!=null?' · <b>Envío '+$$(c.ship.cost)+'</b>':''}`:'🏪 Retira por el local'}</div>
+${d?`<div class="ofs">🧑‍✈️ Repartidor: <b>${esc(d.courier_name||'Sin asignar')}</b> · ${esc(OFDL[d.status]||d.status)} · Envío ${d.ship_paid?'cobrado':'por cobrar'}</div>`:''}
+<ul>${(o.items||[]).map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}${vl(i.c,i.t)?' <em>('+esc(vl(i.c,i.t))+')</em>':''}</li>`).join('')}</ul>${c.ad?`<div class="ofs">📝 <i>${esc(c.ad)}</i></div>`:''}
+<div class="oft"><b>🧾 Todos los movimientos (${ev.length})</b>${ev.map(e=>`<div class="ev"><b>${esc(e.t)}</b><span>${esc(e.w)}</span><small>${fdt(e.at)}</small></div>`).join('')}</div>
+<button class="btn o s" style="margin-top:10px" onclick="ofGo()">↻ Actualizar</button> <button class="btn o s" style="margin-top:10px" onclick="ofClear()">Limpiar</button></div>`}
+async function ofGo(){const i=$('#ofq'),q=String((i?i.value:window._ofq)||'').replace(/[^0-9A-Za-z]/g,'');window._ofq=i?i.value:window._ofq;if(!q)return toast('Escribí el número del pedido.');const x=$('#ofres');if(x)x.innerHTML='<p class="lbl">Buscando…</p>';
+let h;try{const r=await sb.rpc('order_trace',{p_no:q});if(r.error)throw r.error;h=ofCard(r.data)}catch(e){h='<div class="ofx">No se pudo buscar ahora. Probá de nuevo.</div>'}window._ofh=h;const y=$('#ofres');if(y)y.innerHTML=h}
+function ofClear(){window._ofq='';window._ofh='';const i=$('#ofq');if(i)i.value='';const y=$('#ofres');if(y)y.innerHTML=''}
+function ofHtml(){return`<div id="ofind" class="ofind"><b>🔎 Buscar un pedido por su número</b><div class="ofr"><input id="ofq" type="search" inputmode="search" placeholder="Ej: 1024" value="${esc(window._ofq||'')}" oninput="window._ofq=this.value" onkeydown="if(event.key==='Enter')ofGo()"><button class="btn s" onclick="ofGo()">Buscar</button></div><p class="lbl" style="margin:6px 0 0">Muestra el estado y todos los movimientos, aunque el pedido sea viejo o ya esté completado.</p><div id="ofres">${window._ofh||''}</div></div>`}
+{const _r=ordRender;ordRender=function(){const a=document.activeElement;if(a&&a.id==='ofq')return;_r.apply(this,arguments);const tb=$('#tb');if(tab==='Pedidos'&&tb&&!tb.querySelector('#ofind'))tb.insertAdjacentHTML('afterbegin',ofHtml())}}
+
 /* ===== copias de seguridad y estado del sistema (solo Propietario) ===== */
 const bkEs=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bkM=n=>'$ '+Math.round(+n||0).toLocaleString('es-AR');
