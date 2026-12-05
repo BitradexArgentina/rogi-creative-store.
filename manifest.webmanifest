@@ -3,7 +3,7 @@
  "short_name": "Rogi",
  "start_url": "/#admin",
  "scope": "/",
- "display": "standalone",
+ "display": "browser",
  "background_color": "#12041f",
  "theme_color": "#12041f",
  "icons": [
